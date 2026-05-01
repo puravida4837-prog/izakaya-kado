@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>居酒屋かど｜大阪・松原市 布忍駅</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "游明朝", Georgia, serif;
+    color: #333;
+    background: #fff;
+  }
+
+  /* ===== ナビゲーション ===== */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(13, 45, 82, 0.92);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    height: 56px;
+  }
+
+  .nav-logo {
+    color: #fff;
+    font-size: 18px;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.88);
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover {
+    color: #fff;
+  }
+
+  /* ===== ヒーロー（1枚目の写真・全体表示） ===== */
+  .hero {
+    width: 100%;
+    padding-top: 56px; /* nav分 */
+    background: #0d2d52;
+    line-height: 0;
+  }
+
+  .hero img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* ===== キャッチコピー ===== */
+  .catch {
+    background: #0d2d52;
+    color: #fff;
+    text-align: center;
+    padding: 56px 24px;
+  }
+
+  .catch h1 {
+    font-size: clamp(22px, 5vw, 36px);
+    font-weight: normal;
+    letter-spacing: 0.25em;
+    margin-bottom: 20px;
+  }
+
+  .catch p {
+    font-size: clamp(14px, 3vw, 18px);
+    line-height: 2;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .divider {
+    width: 48px;
+    height: 1px;
+    background: rgba(255,255,255,0.4);
+    margin: 24px auto;
+  }
+
+  /* ===== セクション共通 ===== */
+  section {
+    padding: 72px 24px;
+  }
+
+  section:nth-child(even) {
+    background: #f7f5f0;
+  }
+
+  .section-inner {
+    max-width: 840px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .section-title h2 {
+    font-size: clamp(20px, 4vw, 28px);
+    font-weight: normal;
+    letter-spacing: 0.2em;
+    color: #0d2d52;
+  }
+
+  .section-title .en {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: #999;
+    margin-top: 8px;
+    text-transform: uppercase;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+  }
+
+  .title-line {
+    width: 36px;
+    height: 2px;
+    background: #0d2d52;
+    margin: 16px auto 0;
+  }
+
+  /* ===== 営業時間 ===== */
+  .hours-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .hours-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+
+  .hours-card.full {
+    grid-column: 1 / -1;
+  }
+
+  .hours-card .label {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: #888;
+    margin-bottom: 8px;
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+  }
+
+  .hours-card .time {
+    font-size: clamp(28px, 7vw, 44px);
+    color: #0d2d52;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+  }
+
+  .hours-card .note {
+    font-size: 12px;
+    color: #c0392b;
+    margin-top: 6px;
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+  }
+
+  .business-row {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+  }
+
+  .business-item {
+    text-align: center;
+  }
+
+  .business-item .b-label {
+    font-size: 12px;
+    color: #888;
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+
+  .business-item .b-value {
+    font-size: 18px;
+    color: #0d2d52;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+  }
+
+  /* ===== ドリンクメニュー ===== */
+  .drink-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+
+  .drink-category {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .drink-category h3 {
+    font-size: 16px;
+    font-weight: bold;
+    color: #0d2d52;
+    border-bottom: 2px solid #0d2d52;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    letter-spacing: 0.15em;
+  }
+
+  .drink-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 7px 0;
+    border-bottom: 1px solid #f0ede8;
+    font-size: 14px;
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+    gap: 8px;
+  }
+
+  .drink-item:last-child {
+    border-bottom: none;
+  }
+
+  .drink-item .drink-name {
+    color: #444;
+    flex: 1;
+  }
+
+  .drink-item .drink-price {
+    color: #0d2d52;
+    font-weight: bold;
+    white-space: nowrap;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px;
+  }
+
+  .drink-note {
+    font-size: 11px;
+    color: #c0392b;
+    margin-top: 10px;
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+    line-height: 1.6;
+  }
+
+  .tax-note {
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 32px;
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+  }
+
+  /* ===== カレンダー ===== */
+  .calendar-wrap {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .calendar-month {
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: #0d2d52;
+    margin-bottom: 16px;
+    letter-spacing: 0.1em;
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+  }
+
+  .calendar-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+  }
+
+  .calendar-table th {
+    padding: 8px 4px;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+    color: #666;
+    border-bottom: 2px solid #0d2d52;
+  }
+
+  .calendar-table th.sun { color: #c0392b; }
+  .calendar-table th.sat { color: #2471a3; }
+
+  .calendar-table td {
+    padding: 10px 4px;
+    text-align: center;
+    font-size: 15px;
+    border-bottom: 1px solid #eee;
+    color: #333;
+    position: relative;
+  }
+
+  .calendar-table td.sun { color: #c0392b; }
+  .calendar-table td.sat { color: #2471a3; }
+
+  .calendar-table td.closed {
+    color: #999;
+  }
+
+  .cal-rest {
+    display: inline-block;
+    background: #e74c3c;
+    color: #fff;
+    font-size: 10px;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    line-height: 22px;
+    margin-top: 2px;
+    font-weight: bold;
+  }
+
+  .cal-legend {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 20px;
+    font-size: 12px;
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+    color: #666;
+    flex-wrap: wrap;
+  }
+
+  .cal-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ===== フードメニュー ===== */
+  .food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  .food-category {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .food-category h3 {
+    font-size: 16px;
+    font-weight: bold;
+    color: #0d2d52;
+    border-bottom: 2px solid #0d2d52;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    letter-spacing: 0.15em;
+  }
+
+  .food-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 7px 0;
+    border-bottom: 1px solid #f0ede8;
+    font-size: 14px;
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+    gap: 8px;
+  }
+
+  .food-item:last-child {
+    border-bottom: none;
+  }
+
+  .food-item .food-name {
+    color: #444;
+    flex: 1;
+    line-height: 1.5;
+  }
+
+  .food-item .food-price {
+    color: #0d2d52;
+    font-weight: bold;
+    white-space: nowrap;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px;
+  }
+
+  .food-note {
+    font-size: 11px;
+    color: #c0392b;
+    margin-top: 8px;
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+    line-height: 1.6;
+  }
+
+  .food-recommend {
+    display: inline-block;
+    background: #e8534a;
+    color: #fff;
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-left: 4px;
+    vertical-align: middle;
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+  }
+
+  .food-sub {
+    font-size: 12px;
+    color: #888;
+    padding: 3px 0 3px 12px;
+    border-bottom: 1px solid #f0ede8;
+    display: flex;
+    justify-content: space-between;
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+  }
+
+  @media (max-width: 640px) {
+    .food-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ===== アクセス ===== */
+  .access-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .access-info p {
+    font-size: 15px;
+    line-height: 2.2;
+    color: #444;
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+  }
+
+  .access-info .addr {
+    font-size: 17px;
+    font-weight: bold;
+    color: #0d2d52;
+    margin-bottom: 16px;
+  }
+
+  .map-wrap {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+  }
+
+  .map-wrap iframe {
+    width: 100%;
+    height: 300px;
+    border: none;
+    display: block;
+  }
+
+  .map-link {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    background: #0d2d52;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+    letter-spacing: 0.05em;
+    transition: background 0.2s;
+  }
+
+  .map-link:hover {
+    background: #1a4a80;
+  }
+
+  /* ===== SNS ===== */
+  .sns-section {
+    background: #0d2d52;
+    color: #fff;
+    text-align: center;
+    padding: 72px 24px;
+  }
+
+  .sns-section .section-title h2 {
+    color: #fff;
+  }
+
+  .sns-section .section-title .en {
+    color: rgba(255,255,255,0.5);
+  }
+
+  .sns-section .title-line {
+    background: rgba(255,255,255,0.4);
+  }
+
+  .sns-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    padding: 14px 32px;
+    background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 40px;
+    font-size: 16px;
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+    letter-spacing: 0.05em;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .sns-link:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+  }
+
+  .sns-link svg {
+    width: 22px;
+    height: 22px;
+    fill: #fff;
+  }
+
+  /* ===== フッター ===== */
+  footer {
+    background: #071e38;
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 13px;
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+    letter-spacing: 0.08em;
+    line-height: 2;
+  }
+
+  footer .footer-name {
+    font-size: 16px;
+    color: #fff;
+    margin-bottom: 8px;
+    letter-spacing: 0.2em;
+  }
+
+  /* ===== レスポンシブ ===== */
+  @media (max-width: 640px) {
+    nav {
+      padding: 0 16px;
+    }
+
+    .nav-links {
+      gap: 16px;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+    }
+
+    .hours-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hours-card.full {
+      grid-column: auto;
+    }
+
+    .access-wrap {
+      grid-template-columns: 1fr;
+    }
+
+    .drink-grid {
+      grid-template-columns: 1fr;
+    }
+
+    section {
+      padding: 56px 16px;
+    }
+
+    .business-row {
+      gap: 28px;
+    }
+  }
+
+  /* スムーズスクロール */
+  html {
+    scroll-behavior: smooth;
+  }
+</style>
+</head>
+<body>
+
+<!-- ナビゲーション -->
+<nav>
+  <a href="#top" class="nav-logo">居酒屋 かど</a>
+  <ul class="nav-links">
+    <li><a href="#hours">営業時間</a></li>
+    <li><a href="#food">フード</a></li>
+    <li><a href="#menu">ドリンク</a></li>
+    <li><a href="#access">アクセス</a></li>
+  </ul>
+</nav>
+
+<!-- ヒーロー（写真全体表示） -->
+<div class="hero" id="top">
+  <img src="header_new.jpg" alt="居酒屋かど 店内">
+</div>
+
+<!-- キャッチコピー -->
+<div class="catch">
+  <h1>居酒屋 かど</h1>
+  <div class="divider"></div>
+  <p>心を込めたお料理とお酒で、<br>くつろぎのひとときを。</p>
+</div>
+
+<!-- 営業時間 -->
+<section id="hours">
+  <div class="section-inner">
+    <div class="section-title">
+      <h2>営業時間</h2>
+      <span class="en">Business Hours</span>
+      <div class="title-line"></div>
+    </div>
+
+    <div class="hours-grid">
+      <div class="hours-card">
+        <div class="label">ラストオーダー｜揚げ物</div>
+        <div class="time">21:45</div>
+      </div>
+      <div class="hours-card">
+        <div class="label">ラストオーダー｜食べ物</div>
+        <div class="time">22:15</div>
+      </div>
+      <div class="hours-card full">
+        <div class="label">ラストオーダー｜ドリンク</div>
+        <div class="time">22:40</div>
+      </div>
+    </div>
+
+    <div class="business-row">
+      <div class="business-item">
+        <div class="b-label">営業時間</div>
+        <div class="b-value">16:00 〜 23:00</div>
+      </div>
+      <div class="business-item">
+        <div class="b-label">定休日</div>
+        <div class="b-value">毎週 月曜日</div>
+      </div>
+      <div class="business-item">
+        <div class="b-label">OPEN</div>
+        <div class="b-value">2021年 9月 16日</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- カレンダー -->
+<section id="calendar">
+  <div class="section-inner">
+    <div class="section-title">
+      <h2>5月の営業カレンダー</h2>
+      <span class="en">May 2026</span>
+      <div class="title-line"></div>
+    </div>
+
+    <div class="calendar-wrap">
+      <table class="calendar-table">
+        <thead>
+          <tr>
+            <th class="sun">SUN</th>
+            <th>MON</th>
+            <th>TUE</th>
+            <th>WED</th>
+            <th>THU</th>
+            <th>FRI</th>
+            <th class="sat">SAT</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="sun"></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>1</td>
+            <td class="sat">2</td>
+          </tr>
+          <tr>
+            <td class="sun">3</td>
+            <td class="closed">4<br><span class="cal-rest">休</span></td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td>8</td>
+            <td class="sat">9</td>
+          </tr>
+          <tr>
+            <td class="sun">10</td>
+            <td class="closed">11<br><span class="cal-rest">休</span></td>
+            <td>12</td>
+            <td>13</td>
+            <td>14</td>
+            <td>15</td>
+            <td class="sat">16</td>
+          </tr>
+          <tr>
+            <td class="sun">17</td>
+            <td class="closed">18<br><span class="cal-rest">休</span></td>
+            <td class="closed">19<br><span class="cal-rest">休</span></td>
+            <td class="closed">20<br><span class="cal-rest">休</span></td>
+            <td>21</td>
+            <td>22</td>
+            <td class="sat">23</td>
+          </tr>
+          <tr>
+            <td class="sun">24</td>
+            <td class="closed">25<br><span class="cal-rest">休</span></td>
+            <td>26</td>
+            <td>27</td>
+            <td>28</td>
+            <td>29</td>
+            <td class="sat">30</td>
+          </tr>
+          <tr>
+            <td class="sun">31</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td class="sat"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="cal-legend">
+        <span><span class="cal-rest">休</span>定休日・臨時休業</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- フードメニュー -->
+<section id="food">
+  <div class="section-inner">
+    <div class="section-title">
+      <h2>フードメニュー</h2>
+      <span class="en">Food Menu</span>
+      <div class="title-line"></div>
+    </div>
+
+    <p class="tax-note">記載の価格はすべて税込です。</p>
+
+    <div class="food-grid">
+
+      <!-- 逸品 -->
+      <div class="food-category">
+        <h3>逸品</h3>
+        <div class="food-item"><span class="food-name">たくあん</span><span class="food-price">¥200</span></div>
+        <div class="food-item"><span class="food-name">冷奴</span><span class="food-price">¥300</span></div>
+        <div class="food-item"><span class="food-name">自家製厚揚げ <span class="food-recommend">おすすめ</span></span><span class="food-price">¥400</span></div>
+        <div class="food-item"><span class="food-name">極太メンマ</span><span class="food-price">¥390</span></div>
+        <div class="food-item"><span class="food-name">もやしナムル</span><span class="food-price">¥350</span></div>
+        <div class="food-item"><span class="food-name">チャンジャ</span><span class="food-price">¥400</span></div>
+        <div class="food-item"><span class="food-name">いたわさ</span><span class="food-price">¥400</span></div>
+        <div class="food-item"><span class="food-name">もずく酢</span><span class="food-price">¥200</span></div>
+        <div class="food-item"><span class="food-name">ピスタチオ</span><span class="food-price">¥400</span></div>
+        <div class="food-item"><span class="food-name">枝豆</span><span class="food-price">¥350</span></div>
+        <div class="food-item"><span class="food-name">まぐろの酒盗</span><span class="food-price">¥350</span></div>
+        <div class="food-item"><span class="food-name">やみつききゅうり</span><span class="food-price">¥400</span></div>
+        <div class="food-item"><span class="food-name">きゅうりの浅漬け</span><span class="food-price">¥400</span></div>
+        <div class="food-item"><span class="food-name">セロリの青じそマヨ</span><span class="food-price">¥400</span></div>
+        <div class="food-item"><span class="food-name">チャンジャ巻き</span><span class="food-price">¥450</span></div>
+        <p class="food-note">※お時間頂きます。</p>
+      </div>
+
+      <!-- クリームチーズ -->
+      <div class="food-category">
+        <h3>クリームチーズ</h3>
+        <div class="food-item"><span class="food-name">クラッカー</span><span class="food-price">¥350</span></div>
+        <div class="food-item"><span class="food-name">醤油漬け</span><span class="food-price">¥350</span></div>
+        <div class="food-item"><span class="food-name">かつお節</span><span class="food-price">¥350</span></div>
+        <div class="food-item"><span class="food-name">チャンジャ</span><span class="food-price">¥450</span></div>
+        <div class="food-item"><span class="food-name">たくあん</span><span class="food-price">¥400</span></div>
+        <div class="food-item"><span class="food-name">ラー油</span><span class="food-price">¥450</span></div>
+        <div class="food-item"><span class="food-name">酒盗</span><span class="food-price">¥500</span></div>
+      </div>
+
+      <!-- サラダ -->
+      <div class="food-category">
+        <h3>サラダ</h3>
+        <div class="food-item"><span class="food-name">トマトスライス</span><span class="food-price">¥400</span></div>
+        <div class="food-item"><span class="food-name">かどサラダ <span class="food-recommend">おすすめ</span></span><span class="food-price">¥550</span></div>
+        <div class="food-item"><span class="food-name">豆腐サラダ</span><span class="food-price">¥450</span></div>
+      </div>
+
+      <!-- 揚げ物 -->
+      <div class="food-category">
+        <h3>揚げ物</h3>
+        <div class="food-item"><span class="food-name">絶品かどから 1個 <span class="food-recommend">おすすめ</span></span><span class="food-price">¥180</span></div>
+        <div class="food-sub"><span>＋ネギマヨ</span><span>¥200</span></div>
+        <div class="food-sub"><span>＋ネギポン酢</span><span>¥200</span></div>
+        <div class="food-sub"><span>＋ネギマヨポン酢</span><span>¥200</span></div>
+        <div class="food-sub"><span>＋チキン南蛮</span><span>¥200</span></div>
+        <div class="food-sub"><span>＋ヤンニョム</span><span>¥200</span></div>
+        <div class="food-item"><span class="food-name">鶏皮ポン酢</span><span class="food-price">¥500</span></div>
+        <div class="food-item"><span class="food-name">鶏皮せんべい</span><span class="food-price">¥500</span></div>
+        <div class="food-item"><span class="food-name">手羽から <span class="food-recommend">おすすめ</span></span><span class="food-price">¥500</span></div>
+        <div class="food-item"><span class="food-name">ハムカツ</span><span class="food-price">¥380</span></div>
+        <div class="food-item"><span class="food-name">国産鶏のとり天</span><span class="food-price">¥650</span></div>
+        <div class="food-item"><span class="food-name">なんこつの唐揚げ</span><span class="food-price">¥580</span></div>
+        <div class="food-item"><span class="food-name">ササミの唐揚げ</span><span class="food-price">¥500</span></div>
+        <div class="food-item"><span class="food-name">紅ショウガ天ぷら</span><span class="food-price">¥450</span></div>
+        <div class="food-item"><span class="food-name">中華春巻き</span><span class="food-price">¥380</span></div>
+        <div class="food-item"><span class="food-name">フリフリポテト</span><span class="food-price">¥400</span></div>
+        <p class="food-note">フレーバー選んでね♪　本日のおすすめメニューもご覧ください♪</p>
+      </div>
+
+      <!-- 焼き物 -->
+      <div class="food-category">
+        <h3>焼き物</h3>
+        <div class="food-item"><span class="food-name">国産鶏のもも塩焼き</span><span class="food-price">¥600</span></div>
+        <div class="food-item"><span class="food-name">うま塩ピーマン</span><span class="food-price">¥450</span></div>
+        <div class="food-item"><span class="food-name">せせり塩焼き</span><span class="food-price">¥550</span></div>
+        <div class="food-item"><span class="food-name">ぼんじり塩焼き</span><span class="food-price">¥550</span></div>
+        <div class="food-item"><span class="food-name">鶏皮タレ焼き・塩焼き</span><span class="food-price">¥500</span></div>
+        <div class="food-item"><span class="food-name">とんぺい焼</span><span class="food-price">¥500</span></div>
+        <div class="food-item"><span class="food-name">山芋とろろ焼</span><span class="food-price">¥550</span></div>
+        <div class="food-item"><span class="food-name">だし巻き</span><span class="food-price">¥480</span></div>
+        <div class="food-sub"><span>＋ねぎ</span><span>¥50</span></div>
+        <div class="food-item"><span class="food-name">トマトチーズ焼き</span><span class="food-price">¥650</span></div>
+        <div class="food-item"><span class="food-name">ササミチーズ焼き</span><span class="food-price">¥650</span></div>
+        <div class="food-item"><span class="food-name">トマトササミチーズ焼き</span><span class="food-price">¥700</span></div>
+        <p class="food-note">※チーズ焼きは30分程かかります。</p>
+      </div>
+
+      <!-- ご飯・汁物 -->
+      <div class="food-category">
+        <h3>ご飯・汁物</h3>
+        <div class="food-item"><span class="food-name">かどのキンパ <span class="food-recommend">数量限定</span></span><span class="food-price">¥650</span></div>
+        <p class="food-note">※お時間頂きます。</p>
+        <div class="food-item" style="margin-top:8px"><span class="food-name">お茶漬け "梅・鮭"</span><span class="food-price">¥400</span></div>
+        <div class="food-item"><span class="food-name">にゅうめん</span><span class="food-price">¥500</span></div>
+        <div class="food-sub"><span>＋国産油かす</span><span>¥200</span></div>
+        <div class="food-item"><span class="food-name">焼きそば</span><span class="food-price">¥600</span></div>
+        <div class="food-sub"><span>＋生卵</span><span>¥50</span></div>
+        <div class="food-sub"><span>＋目玉焼き</span><span>¥100</span></div>
+        <div class="food-sub"><span>＋国産油かす</span><span>¥200</span></div>
+        <div class="food-item"><span class="food-name">かすうどん・かすラーメン</span><span class="food-price">¥650</span></div>
+        <div class="food-item"><span class="food-name">かすスープ</span><span class="food-price">¥400</span></div>
+        <div class="food-item"><span class="food-name">玉子スープ</span><span class="food-price">¥350</span></div>
+      </div>
+
+    </div><!-- /food-grid -->
+  </div>
+</section>
+
+<!-- ドリンクメニュー -->
+<section id="menu">
+  <div class="section-inner">
+    <div class="section-title">
+      <h2>ドリンクメニュー</h2>
+      <span class="en">Drink Menu</span>
+      <div class="title-line"></div>
+    </div>
+
+    <p class="tax-note">記載の価格はすべて税込です。</p>
+
+    <div class="drink-grid">
+
+      <!-- ビール -->
+      <div class="drink-category">
+        <h3>ビール</h3>
+        <div class="drink-item">
+          <span class="drink-name">生中</span>
+          <span class="drink-price">¥550</span>
+        </div>
+        <div class="drink-item">
+          <span class="drink-name">瓶ビール</span>
+          <span class="drink-price">¥680</span>
+        </div>
+        <div class="drink-item">
+          <span class="drink-name">レッドアイ</span>
+          <span class="drink-price">¥650</span>
+        </div>
+        <div class="drink-item">
+          <span class="drink-name">カルビービール</span>
+          <span class="drink-price">¥650</span>
+        </div>
+        <div class="drink-item">
+          <span class="drink-name">美好みちょビール</span>
+          <span class="drink-price">¥660</span>
+        </div>
+        <div class="drink-item">
+          <span class="drink-name">Jノンアルコールビール</span>
+          <span class="drink-price">¥450</span>
+        </div>
+      </div>
+
+      <!-- ハイボール -->
+      <div class="drink-category">
+        <h3>ハイボール</h3>
+        <div class="drink-item">
+          <span class="drink-name">ブラックニッカ</span>
+          <span class="drink-price">¥450</span>
+        </div>
+        <div class="drink-item">
+          <span class="drink-name">角</span>
+          <span class="drink-price">¥500</span>
+        </div>
+        <div class="drink-item">
+          <span class="drink-name">バランタイン</span>
+          <span class="drink-price">¥480</span>
+        </div>
+      </div>
+
+      <!-- チューハイ -->
+      <div class="drink-category">
+        <h3>チューハイ</h3>
+        <div class="drink-item">
+          <span class="drink-name">プレーン・レモン・ゆず<br>カルビス・ブラックティ</span>
+          <span class="drink-price">各¥480</span>
+        </div>
+        <div class="drink-item">
+          <span class="drink-name">無糖レモン（ジノン）</span>
+          <span class="drink-price">¥450</span>
+        </div>
+        <div class="drink-item">
+          <span class="drink-name">生レモン</span>
+          <span class="drink-price">¥530</span>
+        </div>
+        <div class="drink-item">
+          <span class="drink-name">トマト酢</span>
+          <span class="drink-price">¥580</span>
+        </div>
+        <div class="drink-item">
+          <span class="drink-name">小松菜</span>
+          <span class="drink-price">¥630</span>
+        </div>
+        <div class="drink-item">
+          <span class="drink-name">梅干し</span>
+          <span class="drink-price">¥580</span>
+        </div>
+        <div class="drink-item">
+          <span class="drink-name">美好みちょ（シトラス・グレープフルーツ）</span>
+          <span class="drink-price">¥580</span>
+        </div>
+      </div>
+
+      <!-- 梅酒 / ジン -->
+      <div class="drink-category">
+        <h3>梅酒・ジン</h3>
+        <div class="drink-item">
+          <span class="drink-name">梅酒</span>
+          <span class="drink-price">¥500</span>
+        </div>
+        <p class="drink-note">※ソーダ割 +¥50</p>
+        <div class="drink-item" style="margin-top:12px">
+          <span class="drink-name">歌（すい）ソーダ</span>
+          <span class="drink-price">¥500</span>
+        </div>
+        <div class="drink-item">
+          <span class="drink-name">ジンスパイアソーダ</span>
+          <span class="drink-price">¥480</span>
+        </div>
+      </div>
+
+      <!-- 日本酒 -->
+      <div class="drink-category">
+        <h3>日本酒</h3>
+        <div class="drink-item">
+          <span class="drink-name">菊正宗 一合</span>
+          <span class="drink-price">¥400</span>
+        </div>
+        <div class="drink-item">
+          <span class="drink-name">菊正宗 二合</span>
+          <span class="drink-price">¥800</span>
+        </div>
+        <div class="drink-item">
+          <span class="drink-name">冷酒</span>
+          <span class="drink-price">要相談</span>
+        </div>
+      </div>
+
+      <!-- 麦焼酎 -->
+      <div class="drink-category">
+        <h3>麦焼酎</h3>
+        <div class="drink-item">
+          <span class="drink-name">いいちこ</span>
+          <span class="drink-price">¥450</span>
+        </div>
+        <div class="drink-item">
+          <span class="drink-name">二階堂</span>
+          <span class="drink-price">¥450</span>
+        </div>
+        <p class="drink-note">※ソーダ割・ウーロン割・緑茶割 +¥50</p>
+      </div>
+
+      <!-- 芋焼酎 -->
+      <div class="drink-category">
+        <h3>芋焼酎</h3>
+        <div class="drink-item">
+          <span class="drink-name">薩摩品</span>
+          <span class="drink-price">¥450</span>
+        </div>
+        <div class="drink-item">
+          <span class="drink-name">薩摩品（上）</span>
+          <span class="drink-price">¥500</span>
+        </div>
+        <div class="drink-item">
+          <span class="drink-name">赤鹿児「黒」「蛮」</span>
+          <span class="drink-price">¥550</span>
+        </div>
+        <div class="drink-item">
+          <span class="drink-name">だいやめ</span>
+          <span class="drink-price">¥500</span>
+        </div>
+        <p class="drink-note">※ソーダ割・ウーロン割・緑茶割 +¥50</p>
+      </div>
+
+      <!-- ワイン / ソフトドリンク -->
+      <div class="drink-category">
+        <h3>ワイン・ソフトドリンク</h3>
+        <div class="drink-item">
+          <span class="drink-name">赤ワイン</span>
+          <span class="drink-price">¥500</span>
+        </div>
+        <div class="drink-item">
+          <span class="drink-name">白ワイン</span>
+          <span class="drink-price">¥500</span>
+        </div>
+        <div class="drink-item" style="margin-top:12px">
+          <span class="drink-name">コーラ・OJ・カルビス<br>ジンジャエール・ウーロン茶・緑茶<br>美好みちょソーダ</span>
+          <span class="drink-price">各¥300</span>
+        </div>
+        <div class="drink-item">
+          <span class="drink-name">ティソーダ・シャーリーテンプル</span>
+          <span class="drink-price">各¥400</span>
+        </div>
+      </div>
+
+    </div><!-- /drink-grid -->
+  </div>
+</section>
+
+<!-- アクセス -->
+<section id="access">
+  <div class="section-inner">
+    <div class="section-title">
+      <h2>アクセス</h2>
+      <span class="en">Access</span>
+      <div class="title-line"></div>
+    </div>
+
+    <div class="access-wrap">
+      <div class="access-info">
+        <p class="addr">大阪府松原市 南新町1丁目13-6</p>
+        <p>
+          最寄り駅：近鉄南大阪線<br>
+          　　　　　<strong>布忍駅</strong> 徒歩圏内<br><br>
+          営業時間：16:00 〜 23:00<br>
+          定 休 日：毎週 月曜日<br><br>
+          Instagram：@izakayakado916
+        </p>
+      </div>
+      <div class="map-wrap">
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=135.5330%2C34.5758%2C135.5375%2C34.5783&layer=mapnik&marker=34.57695%2C135.53525"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="居酒屋かど 地図">
+        </iframe>
+        <a href="https://maps.google.com/?q=大阪府松原市南新町1丁目13-6" target="_blank" rel="noopener" class="map-link">Googleマップで開く →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SNS -->
+<div class="sns-section">
+  <div class="section-title">
+    <h2>Instagram</h2>
+    <span class="en">Follow Us</span>
+    <div class="title-line"></div>
+  </div>
+  <p style="color:rgba(255,255,255,0.75); font-size:14px; margin-top:8px; font-family:'Hiragino Kaku Gothic ProN',sans-serif;">
+    最新情報はインスタグラムでチェック！
+  </p>
+  <a href="https://www.instagram.com/izakayakado916" target="_blank" rel="noopener" class="sns-link">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+    </svg>
+    @izakayakado916
+  </a>
+</div>
+
+<!-- フッター -->
+<footer>
+  <p class="footer-name">居酒屋 かど</p>
+  <p>大阪府松原市 南新町1丁目13-6</p>
+  <p>営業時間 16:00〜23:00　定休日 毎週月曜日</p>
+  <p style="margin-top:16px; font-size:11px;">© 居酒屋かど All rights reserved.</p>
+</footer>
+
+</body>
+</html>
